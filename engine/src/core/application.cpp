@@ -41,6 +41,10 @@ bool Application::initialize() {
     glfwMakeContextCurrent(window_);
     glfwSwapInterval(1);
     glfwSetFramebufferSizeCallback(window_, onFramebufferResize);
+    int framebufferWidth = 0;
+    int framebufferHeight = 0;
+    glfwGetFramebufferSize(window_, &framebufferWidth, &framebufferHeight);
+    onFramebufferResize(window_, framebufferWidth, framebufferHeight);
 
     glewExperimental = GL_TRUE;
     const GLenum glewStatus = glewInit();
@@ -49,7 +53,7 @@ bool Application::initialize() {
         shutdown();
         return false;
     }
-    glGetError(); // Clear the benign GL_INVALID_ENUM sometimes raised by GLEW core init.
+    glGetError();
 
     renderer_ = new Renderer();
     if (!renderer_->initialize()) {
@@ -84,8 +88,8 @@ void Application::shutdown() {
     if (window_) {
         glfwDestroyWindow(window_);
         window_ = nullptr;
+        glfwTerminate();
     }
-    glfwTerminate();
     initialized_ = false;
 }
 }
