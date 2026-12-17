@@ -18,6 +18,8 @@ for pkg in glfw3 glew; do
 done
 
 CXXFLAGS=(-std=c++20 -O2 -Wall -Wextra -Wpedantic -Isrc -Ithird_party/imgui)
+PKG_CFLAGS=($(pkg-config --cflags glfw3 glew))
+CXXFLAGS+=("${PKG_CFLAGS[@]}")
 if [[ -n "${MSYSTEM:-}" ]]; then CXXFLAGS+=(-DGLEW_STATIC); fi
 SOURCES=(
   src/main.cpp
