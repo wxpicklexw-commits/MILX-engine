@@ -1,0 +1,12 @@
+{
+  "project_name": "Sandbox",
+  "project_version": "0.1.0",
+  "engine_version": "0.1.0-dev",
+  "startup_scene": "scenes/main.scene",
+  "asset_directory": "assets",
+  "build": {
+    "target": "Sandbox",
+    "configuration": "debug",
+    "output_directory": "build"
+  }
+}
