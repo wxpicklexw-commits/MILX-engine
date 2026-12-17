@@ -41,5 +41,9 @@ fi
 echo "[MILX Engine] Compiling ${#SOURCES[@]} translation units..."
 "$CXX" "${CXXFLAGS[@]}" "${SOURCES[@]}" -o "$OUT" "${LIBS[@]}"
 echo "[MILX Engine] Build successful: $OUT"
+if [[ "${BUILD_ONLY:-0}" == "1" ]]; then
+  echo "[MILX Engine] BUILD_ONLY=1; skipping launch."
+  exit 0
+fi
 echo "[MILX Engine] Launching..."
 "$OUT"
