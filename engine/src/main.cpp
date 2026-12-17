@@ -1,5 +1,5 @@
-#include "milx/core/application.hpp"
-#include "milx/core/log.hpp"
+#include "core/application.hpp"
+#include "core/log.hpp"
 
 int main() {
     milx::Log::info("MILX Engine starting");
