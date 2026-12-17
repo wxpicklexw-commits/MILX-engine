@@ -1,0 +1,44 @@
+name: MILX Engine Build Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++ pkg-config libglfw3-dev libglew-dev libgl1-mesa-dev
+      - name: Compile
+        working-directory: engine
+        env:
+          BUILD_ONLY: "1"
+        run: bash build.sh
+
+  windows-ucrt64:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up MSYS2 UCRT64
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-glfw
+            mingw-w64-ucrt-x86_64-glew
+            mingw-w64-ucrt-x86_64-pkgconf
+      - name: Compile
+        shell: msys2 {0}
+        working-directory: engine
+        env:
+          BUILD_ONLY: "1"
+        run: bash build.sh
