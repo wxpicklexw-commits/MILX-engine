@@ -1,6 +1,5 @@
 #include "milx/renderer/renderer.hpp"
 #include "milx/core/log.hpp"
-#include <cstdio>
 
 namespace milx {
 namespace {
@@ -104,17 +103,16 @@ bool Renderer::initialize() {
 }
 
 void Renderer::render(float elapsedSeconds) {
-    int width = 0, height = 0;
-    // The active GLFW context supplies the current framebuffer dimensions through the viewport.
     GLint viewport[4]{};
     glGetIntegerv(GL_VIEWPORT, viewport);
-    width = viewport[2];
-    height = viewport[3];
 
     glClearColor(0.018f, 0.023f, 0.032f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     glUseProgram(program_);
-    glUniform1f(aspectLocation_, height > 0 ? static_cast<float>(width) / height : 1.0f);
+    const float aspect = viewport[3] > 0
+        ? static_cast<float>(viewport[2]) / static_cast<float>(viewport[3])
+        : 1.0f;
+    glUniform1f(aspectLocation_, aspect);
     glUniform1f(timeLocation_, elapsedSeconds);
     glBindVertexArray(vao_);
     glDrawArrays(GL_TRIANGLES, 0, 3);
