@@ -6,12 +6,13 @@ A custom C++20 engine developed independently from MILXROOMS. The existing game 
 
 - Application startup, main loop and shutdown lifecycle.
 - Console logger with info, warning and error levels.
-- GLFW window and OpenGL 3.3 context initialization.
+- GLFW window and OpenGL 3.3 core context initialization.
 - GLEW loader initialization and shader diagnostics.
-- A renderer module drawing a rotating triangle as a graphics smoke test.
+- A native OpenGL 3D renderer drawing a continuously rotating cube.
+- Perspective projection, aspect-ratio handling and depth-buffer testing.
 - A starter Sandbox project descriptor at `projects/Sandbox/project.milx`.
 
-This is an early foundation, not a finished editor or production-ready engine. Project loading, scene serialization, asset import, materials, audio, physics and editor UI are still future work.
+This is an actively developed foundation, not yet a finished editor or production-ready engine. Scene objects, camera controls, scene serialization, asset import, materials, audio, physics and editor UI are planned next.
 
 ## Design goals
 
@@ -33,4 +34,4 @@ Then run:
 
     bash build.sh
 
-The script compiles the modular source files directly with GCC and launches the result. No CMake is used.
+The script compiles the modular source files directly with GCC and launches the result. Use `BUILD_ONLY=1 bash build.sh` to compile without launching. No CMake is used.

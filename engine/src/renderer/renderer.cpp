@@ -1,6 +1,5 @@
 #include "renderer/renderer.hpp"
 #include "core/log.hpp"
-#include <cmath>
 
 namespace milx {
 namespace {
@@ -9,20 +8,51 @@ layout(location=0) in vec3 aPosition;
 uniform float uAspect;
 uniform float uTime;
 out vec3 vColor;
+
 void main() {
-    float c = cos(uTime * 0.35), s = sin(uTime * 0.35);
-    mat2 rotation = mat2(c, -s, s, c);
-    vec2 position = rotation * aPosition.xy;
-    position.x /= max(uAspect, 0.001);
-    gl_Position = vec4(position, aPosition.z, 1.0);
-    vColor = vec3(0.18 + aPosition.y * 0.12, 0.68 + aPosition.x * 0.08, 0.78);
+    float cx = cos(uTime * 0.55);
+    float sx = sin(uTime * 0.55);
+    float cy = cos(uTime * 0.8);
+    float sy = sin(uTime * 0.8);
+
+    mat3 rotateX = mat3(
+        1.0, 0.0, 0.0,
+        0.0, cx, sx,
+        0.0, -sx, cx
+    );
+    mat3 rotateY = mat3(
+        cy, 0.0, -sy,
+        0.0, 1.0, 0.0,
+        sy, 0.0, cy
+    );
+
+    vec3 viewPosition = rotateY * rotateX * aPosition;
+    viewPosition.z -= 4.2;
+
+    const float focalLength = 1.55;
+    const float nearPlane = 0.1;
+    const float farPlane = 100.0;
+    float depthA = -(farPlane + nearPlane) / (farPlane - nearPlane);
+    float depthB = -(2.0 * farPlane * nearPlane) / (farPlane - nearPlane);
+
+    gl_Position = vec4(
+        viewPosition.x * focalLength / max(uAspect, 0.001),
+        viewPosition.y * focalLength,
+        viewPosition.z * depthA + depthB,
+        -viewPosition.z
+    );
+
+    vec3 tint = abs(aPosition) * 0.18;
+    vColor = vec3(0.16, 0.48, 0.62) + tint;
 }
 )GLSL";
 
 constexpr const char* FRAGMENT_SHADER = R"GLSL(#version 330 core
 in vec3 vColor;
 out vec4 color;
-void main() { color = vec4(vColor, 1.0); }
+void main() {
+    color = vec4(vColor, 1.0);
+}
 )GLSL";
 
 GLuint compileShader(GLenum type, const char* source) {
@@ -83,10 +113,21 @@ bool Renderer::initialize() {
     program_ = createProgram();
     if (!program_) return false;
 
+    // Twelve triangles form a complete cube. Each face is duplicated so
+    // the renderer can grow into per-face normals and material attributes.
     constexpr float vertices[] = {
-         0.0f,  0.62f, 0.0f,
-        -0.52f, -0.38f, 0.0f,
-         0.52f, -0.38f, 0.0f
+        // Front
+        -1,-1, 1,  1,-1, 1,  1, 1, 1,  -1,-1, 1,  1, 1, 1, -1, 1, 1,
+        // Back
+         1,-1,-1, -1,-1,-1, -1, 1,-1,   1,-1,-1, -1, 1,-1,  1, 1,-1,
+        // Left
+        -1,-1,-1, -1,-1, 1, -1, 1, 1,  -1,-1,-1, -1, 1, 1, -1, 1,-1,
+        // Right
+         1,-1, 1,  1,-1,-1,  1, 1,-1,   1,-1, 1,  1, 1,-1,  1, 1, 1,
+        // Top
+        -1, 1, 1,  1, 1, 1,  1, 1,-1,  -1, 1, 1,  1, 1,-1, -1, 1,-1,
+        // Bottom
+        -1,-1,-1, 1,-1,-1, 1,-1, 1,  -1,-1,-1, 1,-1, 1, -1,-1, 1
     };
 
     glGenVertexArrays(1, &vao_);
@@ -96,10 +137,13 @@ bool Renderer::initialize() {
     glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), nullptr);
     glEnableVertexAttribArray(0);
+    glBindVertexArray(0);
 
     aspectLocation_ = glGetUniformLocation(program_, "uAspect");
     timeLocation_ = glGetUniformLocation(program_, "uTime");
-    Log::info("Renderer initialized.");
+    glEnable(GL_DEPTH_TEST);
+
+    Log::info("3D renderer initialized (OpenGL depth testing enabled).");
     return true;
 }
 
@@ -109,13 +153,17 @@ void Renderer::render(float elapsedSeconds) {
 
     glClearColor(0.018f, 0.023f, 0.032f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+    if (viewport[3] <= 0) return;
+
     glUseProgram(program_);
-    const float aspect = viewport[3] > 0
-        ? static_cast<float>(viewport[2]) / static_cast<float>(viewport[3])
-        : 1.0f;
+    const float aspect = static_cast<float>(viewport[2]) /
+                         static_cast<float>(viewport[3]);
     glUniform1f(aspectLocation_, aspect);
     glUniform1f(timeLocation_, elapsedSeconds);
+
     glBindVertexArray(vao_);
-    glDrawArrays(GL_TRIANGLES, 0, 3);
+    glDrawArrays(GL_TRIANGLES, 0, 36);
+    glBindVertexArray(0);
 }
 }

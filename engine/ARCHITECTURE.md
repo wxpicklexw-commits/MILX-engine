@@ -1,6 +1,6 @@
 # Engine Architecture
 
-MILX Engine is built as a native C++20 application. The first implementation is intentionally small and dependency-light.
+MILX Engine is built as a native C++20 application. The implementation is intentionally modular and dependency-light.
 
 ## Runtime layers
 
@@ -13,9 +13,21 @@ MILX Engine is built as a native C++20 application. The first implementation is 
 - **Physics**: collision queries, rigid bodies and character movement.
 - **Editor**: project browser, scene viewport, hierarchy, inspector, asset browser, console and build controls.
 
-## Current implementation
+## Implemented foundation
 
-The application lifecycle, logger, GLFW window/context setup and a small OpenGL renderer are implemented. The renderer draws a rotating triangle as a graphics smoke test. This is not yet a scene renderer.
+- Application lifecycle and console logger.
+- GLFW window/context creation and GLEW initialization.
+- OpenGL shader compilation/link diagnostics.
+- A 3D cube mesh rendered with perspective projection and depth testing.
+- Framebuffer resize handling and aspect-ratio-aware projection.
+
+## Next implementation layers
+
+1. Scene/entity data and transform components.
+2. Camera controls and mesh/material resources.
+3. Project and scene serialization.
+4. Editor shell and scene hierarchy/inspector.
+5. Asset import, audio, physics and integrated build tools.
 
 ## Engineering rules
 
