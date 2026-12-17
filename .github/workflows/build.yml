@@ -42,3 +42,15 @@ jobs:
         env:
           BUILD_ONLY: "1"
         run: bash build.sh
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: brew install glfw glew pkg-config
+      - name: Compile
+        working-directory: engine
+        env:
+          BUILD_ONLY: "1"
+        run: bash build.sh
