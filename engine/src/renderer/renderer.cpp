@@ -10,7 +10,7 @@ uniform float uAspect;
 uniform float uTime;
 out vec3 vColor;
 void main() {
-    float c = std::cos(uTime * 0.35f), s = std::sin(uTime * 0.35f);
+    float c = cos(uTime * 0.35), s = sin(uTime * 0.35);
     mat2 rotation = mat2(c, -s, s, c);
     vec2 position = rotation * aPosition.xy;
     position.x /= max(uAspect, 0.001);
