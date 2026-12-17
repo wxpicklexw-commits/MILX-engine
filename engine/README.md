@@ -1,37 +1,37 @@
 # MILX Engine
 
-A custom C++20 engine developed independently from MILXROOMS. The existing game repository remains separate while the engine is built and validated.
+MILX Engine is a custom C++20 engine project, independent from MILXROOMS. The editor is now the primary application.
 
-## Current implementation
+## Editor foundation
 
-- Application startup, main loop and shutdown lifecycle.
-- Console logger with info, warning and error levels.
-- GLFW window and OpenGL 3.3 core context initialization.
-- GLEW loader initialization and shader diagnostics.
-- A native OpenGL 3D renderer drawing a continuously rotating cube.
-- Perspective projection, aspect-ratio handling and depth-buffer testing.
-- A starter Sandbox project descriptor at `projects/Sandbox/project.milx`.
+- Dear ImGui editor interface with a dark theme.
+- Hierarchy panel with selectable scene entities.
+- Inspector with editable position, rotation, scale and visibility values.
+- Add Cube, Empty and Light scene entries; delete selected entities.
+- Asset Browser listing files and folders in the project's assets directory.
+- Console panel with editor and scene messages.
+- New Scene and Save Scene commands. Scene data is written to `projects/Sandbox/scene.milxscene`.
+- OpenGL viewport background and status bar.
+- Dear ImGui is included as a Git submodule under `third_party/imgui` (MIT license).
 
-This is an actively developed foundation, not yet a finished editor or production-ready engine. Scene objects, camera controls, scene serialization, asset import, materials, audio, physics and editor UI are planned next.
+## Current limitations
 
-## Design goals
+This is the first usable editor-shell milestone, not a finished production engine. The viewport renderer is still the earlier renderer demonstration and is not yet drawing the editable scene entities. Camera navigation, true mesh components, asset importing, shader/material editing, runtime play mode, compiler integration, physics and audio are not implemented yet. The UI labels these gaps instead of pretending they work.
 
-- C++20 and OpenGL 3.3 core baseline.
-- GLFW, GLEW and GLM where needed.
-- No CMake. GCC/MSYS2 UCRT64 is the first supported development toolchain.
-- Data-driven projects and assets, separate from engine source.
-- An editor-managed build pipeline that invokes a real compiler, captures output and reports errors. It cannot guarantee arbitrary project code is error-free.
-- Modular platform, renderer, resources, scene, input, audio, physics, animation and editor systems.
-- MILXROOMS is the first planned game migration target, not a dependency of the engine.
+## Build on Windows
 
-## Windows build
+Open the MSYS2 UCRT64 terminal:
 
-Open the MSYS2 UCRT64 terminal and install:
+```bash
+pacman -S --needed git mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-glfw mingw-w64-ucrt-x86_64-glew mingw-w64-ucrt-x86_64-pkgconf
+cd ~/MILX-engine/engine
+bash build.sh
+```
 
-    pacman -S --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-glfw mingw-w64-ucrt-x86_64-glew mingw-w64-ucrt-x86_64-glm mingw-w64-ucrt-x86_64-pkgconf
+The build script initializes the Dear ImGui submodule automatically. To compile without launching:
 
-Then run:
+```bash
+BUILD_ONLY=1 bash build.sh
+```
 
-    bash build.sh
-
-The script compiles the modular source files directly with GCC and launches the result. Use `BUILD_ONLY=1 bash build.sh` to compile without launching. No CMake is used.
+No CMake is used.
