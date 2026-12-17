@@ -1,6 +1,6 @@
-#include "milx/core/application.hpp"
-#include "milx/core/log.hpp"
-#include "milx/renderer/renderer.hpp"
+#include "core/application.hpp"
+#include "core/log.hpp"
+#include "renderer/renderer.hpp"
 #include <GL/glew.h>
 
 namespace milx {
