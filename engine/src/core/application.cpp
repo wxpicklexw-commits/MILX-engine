@@ -149,6 +149,15 @@ void Application::saveScene() {
 }
 
 void Application::drawEditor() {
+    if (ImGui::GetIO().KeyCtrl && ImGui::IsKeyPressed(ImGuiKey_S))
+        saveScene();
+    if (ImGui::IsKeyPressed(ImGuiKey_Delete) && selectedObject_ >= 0 &&
+        selectedObject_ < static_cast<int>(sceneObjects_.size())) {
+        sceneObjects_.erase(sceneObjects_.begin() + selectedObject_);
+        selectedObject_ = sceneObjects_.empty() ? -1 : 0;
+        consoleLines_.push_back("Deleted selected entity.");
+    }
+
     if (ImGui::BeginMainMenuBar()) {
         if (ImGui::BeginMenu("File")) {
             if (ImGui::MenuItem("New Scene")) {
@@ -300,7 +309,7 @@ void Application::drawEditor() {
     }
     ImGui::End();
 
-    ImGui::SetNextWindowPos(ImVec2(0, 0), ImGuiCond_Always);
+    ImGui::SetNextWindowPos(ImVec2(0, ImGui::GetIO().DisplaySize.y - 22.0f), ImGuiCond_Always);
     ImGui::SetNextWindowSize(ImVec2(ImGui::GetIO().DisplaySize.x, 22), ImGuiCond_Always);
     if (ImGui::Begin("StatusBar", nullptr, ImGuiWindowFlags_NoDecoration |
                      ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoSavedSettings |
