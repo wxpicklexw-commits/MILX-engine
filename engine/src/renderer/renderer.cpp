@@ -1,5 +1,5 @@
-#include "milx/renderer/renderer.hpp"
-#include "milx/core/log.hpp"
+#include "renderer/renderer.hpp"
+#include "core/log.hpp"
 #include <cmath>
 
 namespace milx {
