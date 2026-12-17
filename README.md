@@ -2,27 +2,33 @@
 
 A custom C++20 game engine project, developed independently from MILXROOMS.
 
-**Current status:** early application-shell prototype. This is a foundation, not yet a complete editor or production-ready engine.
+**Current status:** modular native application foundation.
 
-## Goals
-- Native C++20 engine with an OpenGL renderer.
-- GCC/MSYS2 UCRT64 as the first development toolchain.
-- No CMake. Direct build scripts manage compiler invocation and diagnostics.
-- Built-in editor and build manager to open, configure, build, and launch projects using a real compiler.
-- Asset pipeline for meshes, UV-mapped textures, materials, audio, and scenes.
-- Modular renderer, resources, input, audio, physics, animation, and editor.
-- Preserve MILXROOMS gameplay, maps, monster behavior, and atmosphere as the first migration target.
+## Implemented
+- C++20 application lifecycle and console logging.
+- GLFW window and OpenGL 3.3 context.
+- GLEW initialization and shader compile/link diagnostics.
+- A separate renderer module with a rotating-triangle graphics smoke test.
+- Direct GCC build script for MSYS2 UCRT64. No CMake.
+- Starter Sandbox project descriptor.
 
-## Current prototype
-The first milestone creates a GLFW window, initializes GLEW/OpenGL, compiles shaders, and renders a rotating triangle. It verifies only the basic graphics application shell.
+## Planned
+- Project loading and scene serialization.
+- Entity/component scene model and transform hierarchy.
+- Asset browser and import pipeline for meshes and UV-mapped textures.
+- Materials, cameras, lighting and render passes.
+- Editor UI with viewport, hierarchy, inspector, console and integrated build/run.
+- Audio, physics, animation and MILXROOMS gameplay migration.
 
-See engine/README.md for architecture and build details.
+See [engine/README.md](engine/README.md) and [engine/ARCHITECTURE.md](engine/ARCHITECTURE.md).
 
-## Build
-The initial build script targets MSYS2 UCRT64 on Windows. Install the dependencies listed in engine/README.md, open the UCRT64 terminal, and run:
+## Build on Windows
+
+In MSYS2 UCRT64:
 
     git clone https://github.com/wxpicklexw-commits/MILX-engine.git
     cd MILX-engine/engine
+    pacman -S --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-glfw mingw-w64-ucrt-x86_64-glew mingw-w64-ucrt-x86_64-glm mingw-w64-ucrt-x86_64-pkgconf
     bash build.sh
 
-Linux and macOS support are planned and need platform-specific validation. No CMake is required.
+The engine is an active foundation, not yet a complete editor or game engine.
