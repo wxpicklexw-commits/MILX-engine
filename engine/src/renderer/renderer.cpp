@@ -112,21 +112,12 @@ Renderer::~Renderer() {
 bool Renderer::initialize() {
     program_ = createProgram();
     if (!program_) return false;
-
-    // Twelve triangles form a complete cube. Each face is duplicated so
-    // the renderer can grow into per-face normals and material attributes.
     constexpr float vertices[] = {
-        // Front
         -1,-1, 1,  1,-1, 1,  1, 1, 1,  -1,-1, 1,  1, 1, 1, -1, 1, 1,
-        // Back
          1,-1,-1, -1,-1,-1, -1, 1,-1,   1,-1,-1, -1, 1,-1,  1, 1,-1,
-        // Left
         -1,-1,-1, -1,-1, 1, -1, 1, 1,  -1,-1,-1, -1, 1, 1, -1, 1,-1,
-        // Right
          1,-1, 1,  1,-1,-1,  1, 1,-1,   1,-1, 1,  1, 1,-1,  1, 1, 1,
-        // Top
         -1, 1, 1,  1, 1, 1,  1, 1,-1,  -1, 1, 1,  1, 1,-1, -1, 1,-1,
-        // Bottom
         -1,-1,-1, 1,-1,-1, 1,-1, 1,  -1,-1,-1, 1,-1, 1, -1,-1, 1
     };
 
