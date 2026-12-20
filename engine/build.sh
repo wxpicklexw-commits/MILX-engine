@@ -26,6 +26,7 @@ SOURCES=(
   src/core/log.cpp
   src/core/application.cpp
   src/renderer/renderer.cpp
+  src/kernel/runtime/kernel.cpp
   third_party/imgui/imgui.cpp
   third_party/imgui/imgui_draw.cpp
   third_party/imgui/imgui_tables.cpp
@@ -45,6 +46,11 @@ fi
 echo "[MILX Engine] Compiling editor and Dear ImGui..."
 "$CXX" "${CXXFLAGS[@]}" "${SOURCES[@]}" -o "$OUT" "${LIBS[@]}"
 echo "[MILX Engine] Build successful: $OUT"
+TEST_OUT="$ROOT/bin/MILXKernelTests"
+echo "[MILX Engine] Building kernel tests..."
+"$CXX" -std=c++20 -O2 -Wall -Wextra -Wpedantic -Isrc tests/kernel_tests.cpp src/kernel/runtime/kernel.cpp -o "$TEST_OUT"
+echo "[MILX Engine] Running kernel tests..."
+"$TEST_OUT"
 if [[ "${BUILD_ONLY:-0}" == "1" ]]; then
   echo "[MILX Engine] BUILD_ONLY=1; skipping launch."
   exit 0
